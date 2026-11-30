@@ -78,6 +78,9 @@ Hospital/
 └── README.md
 ```
 
-## Créditos
+## Autores
+
+- Carlos Espinosa
+- Kenia Denisse
 
 Prototipo elaborado con apoyo de inteligencia artificial, como lo solicita la actividad.
