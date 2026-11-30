@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar cita | Hospital Aurora Salud</title>
+  <meta name="description" content="Agenda tu consulta en 4 pasos: especialidad, fecha y hora, tus datos y confirmación.">
+  <meta name="theme-color" content="#0a5bb5">
+  <!-- P17: conexión anticipada a la fuente y display=swap para no bloquear el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Aplica las preferencias de accesibilidad antes de dibujar (sin parpadeo) -->
+  <script>try{var p=JSON.parse(localStorage.getItem('aurora-a11y'))||{},c=document.documentElement.classList;if(p.fs===1)c.add('fs-lg');if(p.fs===2)c.add('fs-xl');if(p.hc)c.add('high-contrast')}catch(e){}</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="citas">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="topbar">
+    <div class="container">
+      <a href="tel:5555550911" data-track="tel-urgencias"><span class="emergency-dot" aria-hidden="true"></span> Urgencias 24 h: 55 5555 0911</a>
+      <div class="a11y-tools" role="group" aria-label="Opciones de accesibilidad">
+        <span aria-hidden="true">Texto</span>
+        <button type="button" data-a11y="smaller" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" data-a11y="bigger" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-a11y="contrast" aria-pressed="false" aria-label="Modo alto contraste"><span data-icon="contrast"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+        <span class="brand-logo"><span data-icon="cross"></span></span>
+        <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span data-icon="menu"></span><span class="nav-toggle-label">Menú</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="hospitalizacion.html">Hospitalización</a></li>
+          <li><a href="medicos.html">Médicos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <!-- OCULTO POR AHORA: <li><a href="principios.html">Principios UX</a></li> -->
+          <li><a class="btn btn--primary" href="citas.html" aria-current="page" data-track="cta-menu-cita"><span data-icon="calendar"></span> Agendar cita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li><span aria-current="page">Agendar cita</span></li>
+          </ol>
+        </nav>
+        <h1>Agendar una cita</h1>
+        <p>Son 4 pasos cortos. Puedes regresar y cambiar cualquier dato antes de confirmar.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:var(--s-6)">
+      <div class="container booking-layout">
+        <div class="form-card">
+          <!-- P4: progreso visible para saber cuánto falta -->
+          <ol class="stepper" aria-label="Progreso">
+            <li aria-current="step"><span>Especialidad</span></li>
+            <li><span>Fecha y hora</span></li>
+            <li><span>Tus datos</span></li>
+            <li><span>Confirmar</span></li>
+          </ol>
+          <p class="step-mobile-label" aria-live="polite">Paso 1 de 4: Especialidad</p>
+
+          <div id="draft-note" class="alert alert--info hidden" style="margin-bottom:var(--s-5)">
+            <span data-icon="info"></span>
+            <div>Recuperamos los datos que habías escrito. <button type="button" id="draft-reset" class="btn btn--ghost btn--sm" style="text-decoration:underline">Empezar de nuevo</button></div>
+          </div>
+          <div id="prefill-note" class="alert alert--info hidden" style="margin-bottom:var(--s-5)">
+            <span data-icon="info"></span>
+            <div>Ya elegimos la especialidad y el médico que seleccionaste. Puedes cambiarlos si lo necesitas.</div>
+          </div>
+          <div id="booking-errors" class="alert alert--error hidden" role="alert" tabindex="-1" style="margin-bottom:var(--s-5)"></div>
+
+          <form id="booking-form" novalidate>
+            <!-- PASO 1 -->
+            <section class="step is-active" aria-labelledby="s1-title">
+              <h2 id="s1-title">¿Qué tipo de consulta necesitas?</h2>
+              <div class="field" data-validate="required" data-msg-required="Elige una especialidad para continuar.">
+                <label for="especialidad">Especialidad</label>
+                <span class="hint" id="esp-hint">Si no sabes cuál elegir, selecciona Medicina general.</span>
+                <select id="especialidad" name="especialidad" aria-describedby="esp-hint"></select>
+              </div>
+              <div class="field">
+                <label for="medico">Médico <span class="optional">(opcional)</span></label>
+                <span class="hint" id="med-hint">Primero elige la especialidad.</span>
+                <select id="medico" name="medico" aria-describedby="med-hint"></select>
+              </div>
+              <fieldset class="field" data-validate="required" data-msg-required="Indica si es tu primera consulta o un seguimiento.">
+                <legend>¿Es tu primera consulta en esta especialidad?</legend>
+                <div class="choice-group choice-group--2">
+                  <label class="choice"><input type="radio" name="tipo" id="tipo-primera" value="primera"><span><strong>Sí, es la primera vez</strong><small>Dura unos 40 minutos.</small></span></label>
+                  <label class="choice"><input type="radio" name="tipo" id="tipo-seguimiento" value="seguimiento"><span><strong>No, es seguimiento</strong><small>Dura unos 20 minutos.</small></span></label>
+                </div>
+              </fieldset>
+              <div class="step-nav">
+                <button type="button" class="btn btn--primary" data-next>Continuar <span data-icon="arrow-right"></span></button>
+              </div>
+            </section>
+
+            <!-- PASO 2 -->
+            <section class="step" aria-labelledby="s2-title">
+              <h2 id="s2-title">Elige día y hora</h2>
+              <div class="field" data-validate="required range notSunday" data-msg-required="Elige la fecha de tu cita.">
+                <label for="fecha">Fecha</label>
+                <span class="hint" id="fecha-hint">Atendemos de lunes a sábado. Puedes agendar desde mañana y hasta 60 días después.</span>
+                <input id="fecha" name="fecha" type="date" aria-describedby="fecha-hint">
+              </div>
+              <fieldset class="field" id="hora-field" tabindex="-1" data-validate="required" data-msg-required="Elige uno de los horarios libres.">
+                <legend>Horario</legend>
+                <p class="hint" id="slots-info" aria-live="polite">Primero elige una fecha para ver los horarios.</p>
+                <div id="slots" class="slots"></div>
+              </fieldset>
+              <div class="step-nav">
+                <button type="button" class="btn btn--ghost" data-prev><span data-icon="arrow-left"></span> Atrás</button>
+                <button type="button" class="btn btn--primary" data-next>Continuar <span data-icon="arrow-right"></span></button>
+              </div>
+            </section>
+
+            <!-- PASO 3 -->
+            <section class="step" aria-labelledby="s3-title">
+              <h2 id="s3-title">¿Quién va a la consulta?</h2>
+              <div class="field" data-validate="required fullname" data-msg-required="Escribe el nombre de quien va a la consulta.">
+                <label for="nombre">Nombre completo del paciente</label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name">
+              </div>
+              <div class="form-grid form-grid--2">
+                <div class="field" data-validate="required phone" data-msg-required="Escribe un teléfono para enviarte el recordatorio.">
+                  <label for="telefono">Teléfono celular</label>
+                  <span class="hint" id="tel-hint">10 dígitos. Te enviaremos un recordatorio por SMS.</span>
+                  <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="tel-hint">
+                </div>
+                <div class="field" data-validate="required email" data-msg-required="Escribe tu correo para enviarte la confirmación.">
+                  <label for="correo">Correo electrónico</label>
+                  <span class="hint" id="correo-hint">Ahí llega tu comprobante.</span>
+                  <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="correo-hint">
+                </div>
+              </div>
+              <div class="field">
+                <label for="motivo">Motivo de la consulta <span class="optional">(opcional)</span></label>
+                <span class="hint" id="motivo-hint">Nos ayuda a preparar tu consulta. Ej. "dolor de rodilla desde hace 2 semanas".</span>
+                <textarea id="motivo" name="motivo" maxlength="300" aria-describedby="motivo-hint"></textarea>
+              </div>
+              <div class="field" data-validate="required" data-msg-required="Debes aceptar el aviso de privacidad para agendar.">
+                <label class="checkbox" for="privacidad"><input id="privacidad" name="privacidad" type="checkbox"> <span>Acepto el <a href="#aviso" onclick="event.preventDefault()">aviso de privacidad</a>. Mis datos solo se usarán para mi atención médica.</span></label>
+              </div>
+              <div class="step-nav">
+                <button type="button" class="btn btn--ghost" data-prev><span data-icon="arrow-left"></span> Atrás</button>
+                <button type="button" class="btn btn--primary" data-next>Revisar mi cita <span data-icon="arrow-right"></span></button>
+              </div>
+            </section>
+
+            <!-- PASO 4 -->
+            <section class="step" aria-labelledby="s4-title">
+              <h2 id="s4-title">Revisa y confirma tu cita</h2>
+              <p class="text-muted">Verifica que todo esté bien. Puedes cambiar cualquier dato antes de confirmar.</p>
+              <dl id="booking-summary" class="summary-list"></dl>
+              <div class="alert alert--info"><span data-icon="info"></span><div>Te enviaremos la confirmación por correo y un recordatorio por SMS un día antes.</div></div>
+              <div class="step-nav">
+                <button type="button" class="btn btn--ghost" data-prev><span data-icon="arrow-left"></span> Atrás</button>
+                <button type="submit" class="btn btn--primary btn--lg" data-track="confirmar-cita"><span data-icon="check"></span> Confirmar cita</button>
+              </div>
+            </section>
+
+            <p class="center mt-5"><button type="button" class="btn btn--ghost btn--sm" id="cancel-booking">Cancelar solicitud</button></p>
+          </form>
+
+          <!-- Confirmación final -->
+          <div id="booking-success" class="success-panel hidden">
+            <div class="success-icon"><span data-icon="check" class="icon-lg"></span></div>
+            <h2 tabindex="-1" style="font-size:var(--fs-xl)">¡Listo! Tu cita está agendada</h2>
+            <p>Tu número de folio es:</p>
+            <span class="folio" id="success-folio"></span>
+            <p id="success-detail"></p>
+            <p class="text-muted">Enviamos la confirmación a <strong id="success-mail"></strong>. Llega 15 minutos antes con tu identificación.</p>
+            <div class="hero-actions no-print" style="justify-content:center">
+              <button type="button" class="btn btn--primary" id="add-calendar"><span data-icon="download"></span> Agregar a mi calendario</button>
+              <button type="button" class="btn btn--secondary" onclick="window.print()"><span data-icon="printer"></span> Imprimir comprobante</button>
+            </div>
+            <a href="index.html" class="no-print">Volver al inicio</a>
+          </div>
+        </div>
+
+        <aside class="stack">
+          <div class="alert alert--error" role="note">
+            <span data-icon="siren"></span>
+            <div><strong>¿Es una urgencia?</strong><p>No agendes cita. Ven directo a Urgencias o llama al <a href="tel:5555550911">55 5555 0911</a>.</p></div>
+          </div>
+          <div class="side-box">
+            <h2>Para tu consulta</h2>
+            <ul>
+              <li>Llega 15 minutos antes.</li>
+              <li>Trae tu identificación y estudios previos.</li>
+              <li>Si no puedes asistir, cancela con 24 horas de anticipación.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="feedback" data-feedback="citas" aria-label="Encuesta de utilidad">
+        <p>¿Fue fácil agendar tu cita?</p>
+        <div class="buttons">
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="yes"><span data-icon="thumbs-up"></span> Sí</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="no"><span data-icon="thumbs-down"></span> No</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- P14: confirmación antes de una acción que borra datos -->
+    <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+      <h2 id="cancel-title">¿Cancelar la solicitud?</h2>
+      <p>Se borrarán los datos que escribiste. Podrás deshacerlo durante unos segundos.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--secondary" id="cancel-keep" autofocus>Seguir agendando</button>
+        <button type="button" class="btn btn--danger" id="cancel-confirm">Sí, cancelar</button>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack">
+          <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+            <span class="brand-logo"><span data-icon="cross"></span></span>
+            <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+          </a>
+          <p>Av. de la Salud 1200, Col. Centro, Ciudad Ejemplo.<br>Prototipo académico: el hospital, el personal y los datos son ficticios.</p>
+        </div>
+        <div>
+          <h2>Pacientes</h2>
+          <ul role="list">
+            <li><a href="citas.html">Agendar cita</a></li>
+            <li><a href="hospitalizacion.html#preingreso">Pre-registro de hospitalización</a></li>
+            <li><a href="medicos.html">Directorio médico</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Familiares y visitas</h2>
+          <ul role="list">
+            <li><a href="hospitalizacion.html#estado">Estado de un paciente</a></li>
+            <li><a href="hospitalizacion.html#visitas">Horarios de visita</a></li>
+            <li><a href="contacto.html#ubicacion">Cómo llegar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul role="list">
+            <li><a href="tel:5555550911">Urgencias: 55 5555 0911</a></li>
+            <li><a href="tel:5555550100">Informes: 55 5555 0100</a></li>
+            <li><a href="mailto:contacto@aurorasalud.test">contacto@aurorasalud.test</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Hospital Aurora Salud · Prototipo para la Actividad 5.3</p>
+        <!-- OCULTO POR AHORA: <a href="principios.html">Ver los 20 principios de diseño aplicados</a> -->
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

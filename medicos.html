@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Directorio médico | Hospital Aurora Salud</title>
+  <meta name="description" content="Busca a tu médico por nombre o especialidad y agenda tu cita en Hospital Aurora Salud.">
+  <meta name="theme-color" content="#0a5bb5">
+  <!-- P17: conexión anticipada a la fuente y display=swap para no bloquear el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Aplica las preferencias de accesibilidad antes de dibujar (sin parpadeo) -->
+  <script>try{var p=JSON.parse(localStorage.getItem('aurora-a11y'))||{},c=document.documentElement.classList;if(p.fs===1)c.add('fs-lg');if(p.fs===2)c.add('fs-xl');if(p.hc)c.add('high-contrast')}catch(e){}</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="medicos">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="topbar">
+    <div class="container">
+      <a href="tel:5555550911" data-track="tel-urgencias"><span class="emergency-dot" aria-hidden="true"></span> Urgencias 24 h: 55 5555 0911</a>
+      <div class="a11y-tools" role="group" aria-label="Opciones de accesibilidad">
+        <span aria-hidden="true">Texto</span>
+        <button type="button" data-a11y="smaller" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" data-a11y="bigger" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-a11y="contrast" aria-pressed="false" aria-label="Modo alto contraste"><span data-icon="contrast"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+        <span class="brand-logo"><span data-icon="cross"></span></span>
+        <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span data-icon="menu"></span><span class="nav-toggle-label">Menú</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="hospitalizacion.html">Hospitalización</a></li>
+          <li><a href="medicos.html" aria-current="page">Médicos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <!-- OCULTO POR AHORA: <li><a href="principios.html">Principios UX</a></li> -->
+          <li><a class="btn btn--primary" href="citas.html" data-track="cta-menu-cita"><span data-icon="calendar"></span> Agendar cita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li><span aria-current="page">Médicos</span></li>
+          </ol>
+        </nav>
+        <h1>Directorio médico</h1>
+        <p>Encuentra a tu especialista y agenda directamente con él o ella.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Resultados de búsqueda de médicos" style="padding-top:var(--s-6)">
+      <div class="container">
+        <div class="filters" role="search" aria-label="Filtrar médicos">
+          <div class="field">
+            <label for="doctor-search">Buscar por nombre o especialidad</label>
+            <input id="doctor-search" type="search" placeholder="Ej. cardiología o Robles" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="doctor-specialty">Especialidad</label>
+            <select id="doctor-specialty"></select>
+          </div>
+          <label class="checkbox" style="min-height:3rem;align-items:center"><input type="checkbox" id="doctor-today"> Disponible hoy</label>
+        </div>
+        <p id="doctor-count" class="result-count" aria-live="polite">Cargando médicos…</p>
+        <div id="doctor-list" class="grid grid--2"></div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="feedback" data-feedback="medicos" aria-label="Encuesta de utilidad">
+        <p>¿Encontraste al médico que buscabas?</p>
+        <div class="buttons">
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="yes"><span data-icon="thumbs-up"></span> Sí</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="no"><span data-icon="thumbs-down"></span> No</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack">
+          <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+            <span class="brand-logo"><span data-icon="cross"></span></span>
+            <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+          </a>
+          <p>Av. de la Salud 1200, Col. Centro, Ciudad Ejemplo.<br>Prototipo académico: el hospital, el personal y los datos son ficticios.</p>
+        </div>
+        <div>
+          <h2>Pacientes</h2>
+          <ul role="list">
+            <li><a href="citas.html">Agendar cita</a></li>
+            <li><a href="hospitalizacion.html#preingreso">Pre-registro de hospitalización</a></li>
+            <li><a href="medicos.html">Directorio médico</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Familiares y visitas</h2>
+          <ul role="list">
+            <li><a href="hospitalizacion.html#estado">Estado de un paciente</a></li>
+            <li><a href="hospitalizacion.html#visitas">Horarios de visita</a></li>
+            <li><a href="contacto.html#ubicacion">Cómo llegar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul role="list">
+            <li><a href="tel:5555550911">Urgencias: 55 5555 0911</a></li>
+            <li><a href="tel:5555550100">Informes: 55 5555 0100</a></li>
+            <li><a href="mailto:contacto@aurorasalud.test">contacto@aurorasalud.test</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Hospital Aurora Salud · Prototipo para la Actividad 5.3</p>
+        <!-- OCULTO POR AHORA: <a href="principios.html">Ver los 20 principios de diseño aplicados</a> -->
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Hospital Aurora Salud</title>
+  <meta name="description" content="Hospital Aurora Salud: agenda tu cita, consulta el estado de un paciente hospitalizado y encuentra a tu médico.">
+  <meta name="theme-color" content="#0a5bb5">
+  <!-- P17: conexión anticipada a la fuente y display=swap para no bloquear el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Aplica las preferencias de accesibilidad antes de dibujar (sin parpadeo) -->
+  <script>try{var p=JSON.parse(localStorage.getItem('aurora-a11y'))||{},c=document.documentElement.classList;if(p.fs===1)c.add('fs-lg');if(p.fs===2)c.add('fs-xl');if(p.hc)c.add('high-contrast')}catch(e){}</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="topbar">
+    <div class="container">
+      <a href="tel:5555550911" data-track="tel-urgencias"><span class="emergency-dot" aria-hidden="true"></span> Urgencias 24 h: 55 5555 0911</a>
+      <div class="a11y-tools" role="group" aria-label="Opciones de accesibilidad">
+        <span aria-hidden="true">Texto</span>
+        <button type="button" data-a11y="smaller" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" data-a11y="bigger" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-a11y="contrast" aria-pressed="false" aria-label="Modo alto contraste"><span data-icon="contrast"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+        <span class="brand-logo"><span data-icon="cross"></span></span>
+        <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span data-icon="menu"></span><span class="nav-toggle-label">Menú</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="hospitalizacion.html">Hospitalización</a></li>
+          <li><a href="medicos.html">Médicos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <!-- OCULTO POR AHORA: <li><a href="principios.html">Principios UX</a></li> -->
+          <li><a class="btn btn--primary" href="citas.html" data-track="cta-menu-cita"><span data-icon="calendar"></span> Agendar cita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- P15 Patrón en Z: logo → menú → título → botón principal → horarios -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-copy">
+          <span class="eyebrow">Hospital general · Urgencias 24 horas</span>
+          <h1 id="hero-title">Tu salud, atendida con calma y a tiempo</h1>
+          <p class="lead">Agenda una consulta en menos de 2 minutos o consulta cómo sigue tu familiar hospitalizado, sin hacer filas ni llamadas.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="citas.html" data-track="cta-hero-cita"><span data-icon="calendar"></span> Agendar una cita</a>
+            <a class="btn btn--secondary btn--lg" href="hospitalizacion.html" data-track="cta-hero-hosp"><span data-icon="bed"></span> Hospitalización</a>
+          </div>
+          <ul class="hero-trust" role="list">
+            <li><span data-icon="check-circle"></span> Más de 60 especialistas</li>
+            <li><span data-icon="check-circle"></span> 120 camas y terapia intensiva</li>
+            <li><span data-icon="check-circle"></span> Estacionamiento para pacientes</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <section class="hours-card" aria-labelledby="hoy-title">
+            <h2 id="hoy-title"><span data-icon="clock"></span> Horarios de hoy</h2>
+            <ul class="hours-list" role="list">
+              <li><div><strong>Urgencias</strong><span class="time">Todos los días, a toda hora</span></div><span data-open="always" data-open-text="Abierto 24 h"></span></li>
+              <li><div><strong>Consulta externa</strong><span class="time">Lun a sáb · 7:00 a 20:00</span></div><span data-open="420-1200" data-days="1,2,3,4,5,6"></span></li>
+              <li><div><strong>Visitas a hospitalizados</strong><span class="time">11:00 a 13:00 · 17:00 a 20:00</span></div><span data-open="660-780,1020-1200"></span></li>
+              <li><div><strong>Laboratorio</strong><span class="time">Lun a sáb · 6:30 a 15:00</span></div><span data-open="390-900" data-days="1,2,3,4,5,6"></span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- P1: las 4 tareas más frecuentes, a un clic -->
+    <section class="quick-actions" aria-labelledby="qa-title">
+      <div class="container">
+        <h2 id="qa-title" class="visually-hidden">¿Qué necesitas hacer hoy?</h2>
+        <div class="grid grid--4">
+          <a class="quick-action" href="citas.html" data-track="qa-cita">
+            <span class="card-icon"><span data-icon="calendar"></span></span>
+            <span><strong>Agendar cita</strong><span class="desc">Elige especialidad, día y hora.</span></span>
+          </a>
+          <a class="quick-action" href="hospitalizacion.html#estado" data-track="qa-paciente">
+            <span class="card-icon"><span data-icon="bed"></span></span>
+            <span><strong>Estado de un paciente</strong><span class="desc">Para familiares de hospitalizados.</span></span>
+          </a>
+          <a class="quick-action" href="medicos.html" data-track="qa-medico">
+            <span class="card-icon"><span data-icon="stethoscope"></span></span>
+            <span><strong>Encontrar médico</strong><span class="desc">Busca por nombre o especialidad.</span></span>
+          </a>
+          <a class="quick-action quick-action--urgent" href="tel:5555550911" data-track="qa-urgencias">
+            <span class="card-icon"><span data-icon="siren"></span></span>
+            <span><strong>Urgencias</strong><span class="desc">Llama al 55 5555 0911.</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hospitalización: bloque destacado -->
+    <section class="section" aria-labelledby="hosp-title">
+      <div class="container split">
+        <div class="stack" style="gap:var(--s-5)">
+          <span class="eyebrow">Hospitalización</span>
+          <h2 id="hosp-title">¿Tienes un familiar internado?</h2>
+          <p class="text-muted" style="font-size:var(--fs-lg)">Reunimos en un solo lugar lo que más preguntan las familias, para que no tengas que buscar en varias páginas.</p>
+          <ul class="link-list" role="list">
+            <li><a href="hospitalizacion.html#estado"><span data-icon="search"></span> Consultar cómo sigue el paciente <span data-icon="arrow-right"></span></a></li>
+            <li><a href="hospitalizacion.html#visitas"><span data-icon="clock"></span> Ver horarios de visita por área <span data-icon="arrow-right"></span></a></li>
+            <li><a href="hospitalizacion.html#llevar"><span data-icon="list-checks"></span> Lista de qué llevar al hospital <span data-icon="arrow-right"></span></a></li>
+            <li><a href="hospitalizacion.html#preingreso"><span data-icon="clipboard"></span> Pre-registro para ingreso programado <span data-icon="arrow-right"></span></a></li>
+          </ul>
+        </div>
+        <div class="form-card stack" style="gap:var(--s-5)">
+          <h3>Nuestra área de hospitalización</h3>
+          <div class="stats stats--2">
+            <div class="stat"><strong>120</strong><span>camas en 5 pisos</span></div>
+            <div class="stat"><strong>18</strong><span>camas de terapia intensiva</span></div>
+            <div class="stat"><strong>24 h</strong><span>enfermería en cada piso</span></div>
+            <div class="stat"><strong>2.5 h</strong><span>tiempo promedio de alta</span></div>
+          </div>
+          <a class="btn btn--primary btn--block" href="hospitalizacion.html" data-track="cta-home-hosp">Ver todo sobre hospitalización <span data-icon="arrow-right"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" aria-labelledby="esp-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Especialidades</span>
+          <h2 id="esp-title">¿Con qué especialista necesitas consulta?</h2>
+          <p>Si no sabes cuál elegir, empieza con Medicina general: te canalizamos con quien corresponda.</p>
+        </div>
+        <div class="grid grid--4" data-render="specialties"></div>
+      </div>
+    </section>
+
+    <div class="container mt-6">
+      <section class="feedback" data-feedback="inicio" aria-label="Encuesta de utilidad">
+        <p>¿Encontraste lo que buscabas?</p>
+        <div class="buttons">
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="yes"><span data-icon="thumbs-up"></span> Sí</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="no"><span data-icon="thumbs-down"></span> No</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack">
+          <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+            <span class="brand-logo"><span data-icon="cross"></span></span>
+            <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+          </a>
+          <p>Av. de la Salud 1200, Col. Centro, Ciudad Ejemplo.<br>Prototipo académico: el hospital, el personal y los datos son ficticios.</p>
+        </div>
+        <div>
+          <h2>Pacientes</h2>
+          <ul role="list">
+            <li><a href="citas.html">Agendar cita</a></li>
+            <li><a href="hospitalizacion.html#preingreso">Pre-registro de hospitalización</a></li>
+            <li><a href="medicos.html">Directorio médico</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Familiares y visitas</h2>
+          <ul role="list">
+            <li><a href="hospitalizacion.html#estado">Estado de un paciente</a></li>
+            <li><a href="hospitalizacion.html#visitas">Horarios de visita</a></li>
+            <li><a href="contacto.html#ubicacion">Cómo llegar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul role="list">
+            <li><a href="tel:5555550911">Urgencias: 55 5555 0911</a></li>
+            <li><a href="tel:5555550100">Informes: 55 5555 0100</a></li>
+            <li><a href="mailto:contacto@aurorasalud.test">contacto@aurorasalud.test</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Hospital Aurora Salud · Prototipo para la Actividad 5.3</p>
+        <!-- OCULTO POR AHORA: <a href="principios.html">Ver los 20 principios de diseño aplicados</a> -->
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

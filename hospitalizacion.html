@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospitalización | Hospital Aurora Salud</title>
+  <meta name="description" content="Consulta el estado de un paciente, horarios de visita, tipos de habitación, pre-registro y proceso de alta en Hospital Aurora Salud.">
+  <meta name="theme-color" content="#0a5bb5">
+  <!-- P17: conexión anticipada a la fuente y display=swap para no bloquear el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Aplica las preferencias de accesibilidad antes de dibujar (sin parpadeo) -->
+  <script>try{var p=JSON.parse(localStorage.getItem('aurora-a11y'))||{},c=document.documentElement.classList;if(p.fs===1)c.add('fs-lg');if(p.fs===2)c.add('fs-xl');if(p.hc)c.add('high-contrast')}catch(e){}</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="hospitalizacion">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="topbar">
+    <div class="container">
+      <a href="tel:5555550911" data-track="tel-urgencias"><span class="emergency-dot" aria-hidden="true"></span> Urgencias 24 h: 55 5555 0911</a>
+      <div class="a11y-tools" role="group" aria-label="Opciones de accesibilidad">
+        <span aria-hidden="true">Texto</span>
+        <button type="button" data-a11y="smaller" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" data-a11y="bigger" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" data-a11y="contrast" aria-pressed="false" aria-label="Modo alto contraste"><span data-icon="contrast"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+        <span class="brand-logo"><span data-icon="cross"></span></span>
+        <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span data-icon="menu"></span><span class="nav-toggle-label">Menú</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Principal">
+        <ul role="list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="hospitalizacion.html" aria-current="page">Hospitalización</a></li>
+          <li><a href="medicos.html">Médicos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <!-- OCULTO POR AHORA: <li><a href="principios.html">Principios UX</a></li> -->
+          <li><a class="btn btn--primary" href="citas.html" data-track="cta-menu-cita"><span data-icon="calendar"></span> Agendar cita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="index.html">Inicio</a></li>
+            <li><span aria-current="page">Hospitalización</span></li>
+          </ol>
+        </nav>
+        <h1>Hospitalización</h1>
+        <p>Lo que tú y tu familia necesitan antes, durante y después de una estancia en el hospital.</p>
+        <!-- P9: índice de secciones para saltar directo a lo que se busca -->
+        <nav class="subnav" aria-label="Secciones de esta página">
+          <ul role="list">
+            <li><a href="#estado"><span data-icon="search"></span> Estado de un paciente</a></li>
+            <li><a href="#visitas"><span data-icon="clock"></span> Visitas</a></li>
+            <li><a href="#ingreso"><span data-icon="log-in"></span> Ingreso</a></li>
+            <li><a href="#habitaciones"><span data-icon="bed"></span> Habitaciones</a></li>
+            <li><a href="#llevar"><span data-icon="list-checks"></span> Qué llevar</a></li>
+            <li><a href="#preingreso"><span data-icon="clipboard"></span> Pre-registro</a></li>
+            <li><a href="#alta"><span data-icon="log-out"></span> Alta</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ 1. ESTADO DE UN PACIENTE ============ -->
+    <section class="section" id="estado" aria-labelledby="estado-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Para familiares</span>
+          <h2 id="estado-title">Consulta el estado de un paciente</h2>
+          <p>Escribe el número de expediente que aparece en la pulsera del paciente o en su hoja de ingreso.</p>
+        </div>
+
+        <div class="booking-layout">
+          <div class="stack">
+            <form id="patient-form" class="form-card" novalidate>
+              <div id="patient-errors" class="alert alert--error hidden" role="alert" tabindex="-1"></div>
+              <div class="form-grid form-grid--2">
+                <div class="field" data-validate="required folio" data-msg-required="Escribe el número de expediente.">
+                  <label for="folio">Número de expediente</label>
+                  <span class="hint" id="folio-hint">Ejemplo: HOSP-1024</span>
+                  <input id="folio" name="folio" type="text" autocomplete="off" spellcheck="false" aria-describedby="folio-hint" placeholder="HOSP-0000" style="text-transform:uppercase">
+                </div>
+                <div class="field" data-validate="required" data-msg-required="Escribe el primer apellido del paciente.">
+                  <label for="apellido">Primer apellido del paciente</label>
+                  <span class="hint" id="apellido-hint">Lo pedimos para proteger su privacidad.</span>
+                  <input id="apellido" name="apellido" type="text" autocomplete="off" aria-describedby="apellido-hint">
+                </div>
+              </div>
+              <div class="mt-5">
+                <button class="btn btn--primary" type="submit" data-track="consultar-paciente"><span data-icon="search"></span> Consultar estado</button>
+              </div>
+            </form>
+            <div id="patient-result"></div>
+          </div>
+
+          <aside class="side-box" aria-labelledby="demo-title">
+            <h2 id="demo-title">Pacientes de ejemplo</h2>
+            <p class="text-muted">Este prototipo incluye tres casos para probar la consulta:</p>
+            <div class="stack" style="gap:.5rem">
+              <button type="button" class="btn btn--secondary btn--sm btn--block" data-demo-folio="HOSP-1024" data-demo-last="García">HOSP-1024 · García</button>
+              <button type="button" class="btn btn--secondary btn--sm btn--block" data-demo-folio="HOSP-2048" data-demo-last="López">HOSP-2048 · López</button>
+              <button type="button" class="btn btn--secondary btn--sm btn--block" data-demo-folio="HOSP-3072" data-demo-last="Martínez">HOSP-3072 · Martínez</button>
+            </div>
+            <p class="text-muted" style="font-size:var(--fs-sm)">¿Prefieres hablar con alguien? Informes 24 h: <a href="tel:5555550100">55 5555 0100</a>, ext. 200.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. VISITAS ============ -->
+    <section class="section section--surface" id="visitas" aria-labelledby="visitas-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Visitas</span>
+          <h2 id="visitas-title">Horarios de visita por área</h2>
+          <p>El indicador de la derecha te dice si en este momento se puede visitar.</p>
+        </div>
+        <div class="booking-layout">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de horarios de visita">
+            <table class="table-stack" style="min-width:600px">
+              <thead>
+                <tr><th scope="col">Área</th><th scope="col">Horario</th><th scope="col">Personas</th><th scope="col">Ahora</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Piso general</th><td data-label="Horario">11:00 a 13:00 y 17:00 a 20:00</td><td data-label="Personas">Hasta 2</td><td><span data-open="660-780,1020-1200" data-open-text="Abierto"></span></td></tr>
+                <tr><th scope="row">Pediatría</th><td data-label="Horario">9:00 a 21:00</td><td data-label="Personas">1 tutor las 24 h + 1 visita</td><td><span data-open="540-1260" data-open-text="Abierto"></span></td></tr>
+                <tr><th scope="row">Maternidad</th><td data-label="Horario">11:00 a 20:00</td><td data-label="Personas">Hasta 2</td><td><span data-open="660-1200" data-open-text="Abierto"></span></td></tr>
+                <tr><th scope="row">Terapia intensiva (UCI)</th><td data-label="Horario">12:00 a 12:30 y 18:00 a 18:30</td><td data-label="Personas">Solo 1 familiar</td><td><span data-open="720-750,1080-1110" data-open-text="Abierto"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- P16: las reglas viven junto a la tabla a la que pertenecen -->
+          <aside class="side-box" aria-labelledby="reglas-title">
+            <h2 id="reglas-title">Para cuidar a todos</h2>
+            <ul>
+              <li>Registra tu entrada en el módulo de Visitas (planta baja).</li>
+              <li>Lávate las manos al entrar y salir de la habitación.</li>
+              <li>Menores de 12 años no pueden entrar a terapia intensiva.</li>
+              <li>No se permiten flores naturales ni comida sin autorización.</li>
+              <li>Si tienes gripa o fiebre, mejor llama por teléfono.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. INGRESO ============ -->
+    <section class="section" id="ingreso" aria-labelledby="ingreso-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ingreso</span>
+          <h2 id="ingreso-title">Cómo es el ingreso al hospital</h2>
+          <p>Hay dos caminos. Elige el que corresponde a tu caso.</p>
+        </div>
+        <div class="grid grid--2">
+          <article class="card">
+            <div class="card-icon"><span data-icon="calendar"></span></div>
+            <h3>Ingreso programado</h3>
+            <p>Para cirugías o tratamientos que tu médico ya indicó con fecha.</p>
+            <ol class="timeline">
+              <li><strong>Pre-regístrate en línea</strong><span>Así apartamos tu habitación y te damos un costo estimado.</span></li>
+              <li><strong>Llega a Admisión a las 7:00</strong><span>Planta baja, Torre A, con identificación y orden médica.</span></li>
+              <li><strong>Firma tus documentos</strong><span>Consentimiento informado y datos de tu seguro, unos 20 minutos.</span></li>
+              <li><strong>Te llevamos a tu habitación</strong><span>Enfermería toma tus signos y revisa tus medicamentos.</span></li>
+            </ol>
+            <div class="card-actions"><a class="btn btn--primary" href="#preingreso" data-track="cta-preingreso"><span data-icon="clipboard"></span> Hacer mi pre-registro</a></div>
+          </article>
+          <article class="card">
+            <div class="card-icon" style="background:var(--c-danger-soft);color:var(--c-danger)"><span data-icon="siren"></span></div>
+            <h3>Ingreso por urgencias</h3>
+            <p>Cuando el médico de urgencias decide que el paciente debe quedarse.</p>
+            <ol class="timeline">
+              <li><strong>El paciente queda a cargo del equipo</strong><span>No necesitas hacer ningún trámite para que lo atiendan.</span></li>
+              <li><strong>Un familiar pasa a Admisión</strong><span>Con la identificación del paciente y su póliza, si tiene.</span></li>
+              <li><strong>Recibes el número de expediente</strong><span>Con él puedes consultar su estado en esta página.</span></li>
+              <li><strong>Te avisamos a qué piso sube</strong><span>Por mensaje y en la pantalla de la sala de espera.</span></li>
+            </ol>
+            <div class="card-actions"><a class="btn btn--secondary" href="tel:5555550911" data-track="tel-urgencias-hosp"><span data-icon="phone"></span> Llamar a Urgencias</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. HABITACIONES ============ -->
+    <section class="section section--surface" id="habitaciones" aria-labelledby="hab-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Habitaciones</span>
+          <h2 id="hab-title">Tipos de habitación</h2>
+          <p>Todas cuentan con enfermería las 24 horas, timbre de llamado y cama eléctrica.</p>
+        </div>
+        <div class="grid grid--4">
+          <article class="card room">
+            <div class="card-icon"><span data-icon="users"></span></div>
+            <h3>Compartida</h3>
+            <ul class="feature-list" role="list">
+              <li><span data-icon="check"></span> 2 camas con cortina divisoria</li>
+              <li><span data-icon="check"></span> Baño compartido</li>
+              <li><span data-icon="check"></span> Acompañante en horario de visita</li>
+            </ul>
+            <div class="card-actions"><a class="btn btn--secondary btn--sm btn--block" href="#preingreso" data-room="compartida">Elegir compartida</a></div>
+          </article>
+          <article class="card room">
+            <div class="card-icon"><span data-icon="bed"></span></div>
+            <h3>Individual</h3>
+            <ul class="feature-list" role="list">
+              <li><span data-icon="check"></span> Baño privado</li>
+              <li><span data-icon="check"></span> Sofá cama para 1 acompañante 24 h</li>
+              <li><span data-icon="check"></span> TV y wifi</li>
+            </ul>
+            <span class="badge">La más solicitada</span>
+            <div class="card-actions"><a class="btn btn--primary btn--sm btn--block" href="#preingreso" data-room="individual">Elegir individual</a></div>
+          </article>
+          <article class="card room">
+            <div class="card-icon"><span data-icon="heart"></span></div>
+            <h3>Suite</h3>
+            <ul class="feature-list" role="list">
+              <li><span data-icon="check"></span> Sala para la familia</li>
+              <li><span data-icon="check"></span> Hasta 2 acompañantes 24 h</li>
+              <li><span data-icon="check"></span> Menú a elegir para el acompañante</li>
+            </ul>
+            <div class="card-actions"><a class="btn btn--secondary btn--sm btn--block" href="#preingreso" data-room="suite">Elegir suite</a></div>
+          </article>
+          <article class="card room">
+            <div class="card-icon" style="background:var(--c-danger-soft);color:var(--c-danger)"><span data-icon="activity"></span></div>
+            <h3>Terapia intensiva</h3>
+            <ul class="feature-list" role="list">
+              <li><span data-icon="check"></span> Monitoreo continuo</li>
+              <li><span data-icon="check"></span> 1 enfermera por cada 2 pacientes</li>
+              <li><span data-icon="check"></span> Visitas restringidas</li>
+            </ul>
+            <p style="font-size:var(--fs-sm);margin-top:auto">Se asigna solo por indicación médica.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. QUÉ LLEVAR ============ -->
+    <section class="section" id="llevar" aria-labelledby="llevar-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Prepárate</span>
+          <h2 id="llevar-title">Qué llevar al hospital</h2>
+          <p>Marca lo que ya tengas listo. Guardamos tu avance en este dispositivo.</p>
+        </div>
+        <div class="booking-layout">
+          <div class="form-card">
+            <div class="checklist-progress">
+              <p id="checklist-text" aria-live="polite">Llevas 0 de 9 cosas listas</p>
+              <div class="bar" aria-hidden="true"><span id="checklist-bar" style="width:0"></span></div>
+            </div>
+            <fieldset id="checklist" class="checklist">
+              <legend class="visually-hidden">Lista de cosas para llevar</legend>
+              <label class="checkbox"><input type="checkbox" value="ine"> Identificación oficial del paciente</label>
+              <label class="checkbox"><input type="checkbox" value="poliza"> Credencial o póliza del seguro médico</label>
+              <label class="checkbox"><input type="checkbox" value="orden"> Orden de hospitalización firmada por el médico</label>
+              <label class="checkbox"><input type="checkbox" value="meds"> Lista de medicamentos que toma, con dosis</label>
+              <label class="checkbox"><input type="checkbox" value="estudios"> Estudios y radiografías recientes</label>
+              <label class="checkbox"><input type="checkbox" value="ropa"> Ropa cómoda y pantuflas que no resbalen</label>
+              <label class="checkbox"><input type="checkbox" value="higiene"> Artículos de higiene personal</label>
+              <label class="checkbox"><input type="checkbox" value="cargador"> Cargador de celular</label>
+              <label class="checkbox"><input type="checkbox" value="lentes"> Lentes, aparatos auditivos o prótesis con su estuche</label>
+            </fieldset>
+            <div class="mt-5"><button type="button" class="btn btn--ghost btn--sm" id="checklist-reset"><span data-icon="refresh"></span> Reiniciar lista</button></div>
+          </div>
+          <aside class="side-box" style="background:var(--c-warning-soft);border-color:#e9c46a" aria-labelledby="nollevar-title">
+            <h2 id="nollevar-title">Mejor no lleves</h2>
+            <ul>
+              <li>Joyas, relojes u objetos de valor.</li>
+              <li>Mucho dinero en efectivo.</li>
+              <li>Aparatos eléctricos como secadoras o calentadores.</li>
+              <li>Medicamentos sin avisar a enfermería.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. PRE-REGISTRO ============ -->
+    <section class="section section--surface" id="preingreso" aria-labelledby="pre-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ingreso programado</span>
+          <h2 id="pre-title">Pre-registro de hospitalización</h2>
+          <p>Toma unos 3 minutos. El día del ingreso solo firmas y subes a tu habitación.</p>
+        </div>
+        <div class="booking-layout">
+          <div>
+            <form id="preingreso-form" class="form-card" novalidate>
+              <div id="preingreso-errors" class="alert alert--error hidden" role="alert" tabindex="-1"></div>
+              <div class="form-grid">
+                <fieldset class="stack">
+                  <legend class="label" style="font-size:var(--fs-lg)">Datos del paciente</legend>
+                  <div class="field" data-validate="required fullname" data-msg-required="Escribe el nombre completo del paciente.">
+                    <label for="pNombre">Nombre completo del paciente</label>
+                    <input id="pNombre" name="pNombre" type="text" autocomplete="name">
+                  </div>
+                  <div class="form-grid form-grid--2">
+                    <div class="field" data-validate="required range" data-msg-required="Elige la fecha que te indicó tu médico.">
+                      <label for="fechaIngreso">Fecha de ingreso</label>
+                      <span class="hint" id="fi-hint">La que te indicó tu médico.</span>
+                      <input id="fechaIngreso" name="fechaIngreso" type="date" aria-describedby="fi-hint">
+                    </div>
+                    <div class="field" data-validate="required" data-msg-required="Elige un tipo de habitación.">
+                      <label for="habitacion">Tipo de habitación</label>
+                      <span class="hint" id="hab-hint">Sujeta a disponibilidad.</span>
+                      <select id="habitacion" name="habitacion" aria-describedby="hab-hint">
+                        <option value="">Selecciona una opción</option>
+                        <option value="compartida">Compartida</option>
+                        <option value="individual">Individual</option>
+                        <option value="suite">Suite</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="pMedico">Médico que indicó la hospitalización <span class="optional">(opcional)</span></label>
+                    <input id="pMedico" name="pMedico" type="text">
+                  </div>
+                </fieldset>
+
+                <fieldset class="field" data-validate="required" data-msg-required="Indica cómo se cubrirá la estancia.">
+                  <legend>¿Cómo se cubrirá la estancia?</legend>
+                  <div class="choice-group">
+                    <label class="choice"><input type="radio" name="pago" id="pago-seguro" value="seguro"><span><strong>Seguro de gastos médicos</strong><small>Nosotros tramitamos la autorización con tu aseguradora.</small></span></label>
+                    <label class="choice"><input type="radio" name="pago" id="pago-particular" value="particular"><span><strong>Pago particular</strong><small>Te enviamos un presupuesto estimado antes del ingreso.</small></span></label>
+                    <label class="choice"><input type="radio" name="pago" id="pago-convenio" value="convenio"><span><strong>Convenio de empresa</strong><small>Ten a la mano tu número de empleado.</small></span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="stack">
+                  <legend class="label" style="font-size:var(--fs-lg)">Contacto</legend>
+                  <div class="form-grid form-grid--2">
+                    <div class="field" data-validate="required phone" data-msg-required="Escribe un teléfono para confirmarte.">
+                      <label for="telPre">Teléfono</label>
+                      <span class="hint" id="tel-hint">10 dígitos. Te llamaremos para confirmar.</span>
+                      <input id="telPre" name="telPre" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="tel-hint">
+                    </div>
+                    <div class="field" data-validate="email">
+                      <label for="correoPre">Correo <span class="optional">(opcional)</span></label>
+                      <span class="hint" id="correo-hint">Para enviarte el presupuesto.</span>
+                      <input id="correoPre" name="correoPre" type="email" autocomplete="email" aria-describedby="correo-hint">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="pFamiliar">Familiar responsable <span class="optional">(opcional)</span></label>
+                    <input id="pFamiliar" name="pFamiliar" type="text">
+                  </div>
+                </fieldset>
+
+                <div class="field" data-validate="required" data-msg-required="Debes aceptar el aviso de privacidad para enviar el pre-registro.">
+                  <label class="checkbox" for="privPre"><input id="privPre" name="privPre" type="checkbox"> <span>Acepto el <a href="#aviso" onclick="event.preventDefault()">aviso de privacidad</a>. Mis datos solo se usarán para mi atención.</span></label>
+                </div>
+              </div>
+              <div class="mt-6"><button class="btn btn--primary btn--lg" type="submit" data-track="enviar-preingreso"><span data-icon="clipboard"></span> Enviar pre-registro</button></div>
+            </form>
+            <div id="preingreso-success" class="form-card hidden" tabindex="-1"></div>
+          </div>
+          <aside class="side-box" aria-labelledby="porque-title">
+            <h2 id="porque-title">¿Por qué pre-registrarte?</h2>
+            <ul>
+              <li>Apartamos tu habitación con anticipación.</li>
+              <li>Conoces el costo estimado antes de llegar.</li>
+              <li>El día del ingreso te atendemos en menos de 20 minutos.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. ALTA ============ -->
+    <section class="section" id="alta" aria-labelledby="alta-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Salida</span>
+          <h2 id="alta-title">Proceso de alta</h2>
+          <p>Toma en promedio entre 2 y 3 horas desde que el médico firma.</p>
+        </div>
+        <ol class="steps-row" role="list">
+          <li><span class="step-num">1</span><strong>El médico autoriza el alta</strong><span>Te avisa en la visita de la mañana.</span></li>
+          <li><span class="step-num">2</span><strong>Enfermería explica tus cuidados</strong><span>Recetas, curaciones y fecha de tu próxima cita.</span></li>
+          <li><span class="step-num">3</span><strong>Trámite en Caja</strong><span>Pago o firma de la aseguradora, planta baja.</span></li>
+          <li><span class="step-num">4</span><strong>Salida acompañada</strong><span>Te llevamos en silla de ruedas hasta la puerta.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 8. PREGUNTAS ============ -->
+    <section class="section section--surface" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq">
+          <details><summary>¿Puede quedarse alguien a dormir con el paciente?</summary><p>Sí, en habitación individual y suite. En habitación compartida solo durante el horario de visita, salvo en pediatría, donde un tutor puede quedarse las 24 horas.</p></details>
+          <details><summary>¿Cómo recibo informes del médico?</summary><p>El médico tratante da informes en persona una vez al día, normalmente después de su visita de la mañana. Pregunta en la central de enfermería del piso la hora exacta.</p></details>
+          <details><summary>¿Puedo llevarle comida al paciente?</summary><p>Solo con autorización del equipo de nutrición, porque muchos pacientes llevan una dieta especial. El acompañante puede usar la cafetería de la planta baja de 7:00 a 22:00.</p></details>
+          <details><summary>¿Qué pasa si el seguro no cubre todo?</summary><p>Antes del alta te explicamos qué cubre tu póliza y cuánto te toca pagar. Puedes pagar con tarjeta, transferencia o en efectivo en Caja.</p></details>
+          <details><summary>¿Hay estacionamiento?</summary><p>Sí, con entrada por la calle lateral. Los familiares de pacientes hospitalizados tienen tarifa preferente; sella tu boleto en el módulo de Visitas.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <div class="container mt-6">
+      <section class="feedback" data-feedback="hospitalizacion" aria-label="Encuesta de utilidad">
+        <p>¿Encontraste lo que buscabas sobre hospitalización?</p>
+        <div class="buttons">
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="yes"><span data-icon="thumbs-up"></span> Sí</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-vote="no"><span data-icon="thumbs-down"></span> No</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack">
+          <a class="brand" href="index.html" aria-label="Hospital Aurora Salud, ir al inicio">
+            <span class="brand-logo"><span data-icon="cross"></span></span>
+            <span class="brand-name">Aurora Salud<small>Hospital general</small></span>
+          </a>
+          <p>Av. de la Salud 1200, Col. Centro, Ciudad Ejemplo.<br>Prototipo académico: el hospital, el personal y los datos son ficticios.</p>
+        </div>
+        <div>
+          <h2>Pacientes</h2>
+          <ul role="list">
+            <li><a href="citas.html">Agendar cita</a></li>
+            <li><a href="hospitalizacion.html#preingreso">Pre-registro de hospitalización</a></li>
+            <li><a href="medicos.html">Directorio médico</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Familiares y visitas</h2>
+          <ul role="list">
+            <li><a href="hospitalizacion.html#estado">Estado de un paciente</a></li>
+            <li><a href="hospitalizacion.html#visitas">Horarios de visita</a></li>
+            <li><a href="contacto.html#ubicacion">Cómo llegar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul role="list">
+            <li><a href="tel:5555550911">Urgencias: 55 5555 0911</a></li>
+            <li><a href="tel:5555550100">Informes: 55 5555 0100</a></li>
+            <li><a href="mailto:contacto@aurorasalud.test">contacto@aurorasalud.test</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Hospital Aurora Salud · Prototipo para la Actividad 5.3</p>
+        <!-- OCULTO POR AHORA: <a href="principios.html">Ver los 20 principios de diseño aplicados</a> -->
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
